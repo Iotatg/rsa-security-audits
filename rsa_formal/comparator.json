@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RSAFormal.rsa_correct",
+    "RSAFormal.rsa_correct_unbounded",
+    "RSAFormal.fermat_sq_identity",
+    "RSAFormal.fermat_gap",
+    "RSAFormal.fermat_witness",
+    "RSAFormal.fermat_constant_value",
+    "RSAFormal.fermat_constant_reciprocal"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

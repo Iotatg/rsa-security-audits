@@ -64,6 +64,18 @@ Two results needed revision, both recorded in the failure log (§8.4):
   substituting s = √(1+U), t = √(1+V) makes the integrand separable and yields the exact
   constant 51+36√2.
 
+## 3 · RSA, machine-checked
+
+`rsa_formal/`
+
+A Lean 4 / Mathlib formalization of the arithmetic the two notes rest on: RSA correctness (in a
+slightly sharper form than the textbook statement, which carries an unused bound), the Fermat
+identities, the iteration count `k* = (p+q)/2 − ⌈√n⌉` of §2's finding 2, and the constant
+`51 + 36√2`. Thirteen theorems, zero `sorry`, axiom audit clean against Lean's three standard axioms.
+
+It does not formalize security — no formalization can. `rsa_formal/README.md` says exactly what is
+and is not claimed.
+
 ---
 
 ## Reproducing
@@ -84,6 +96,12 @@ cd ../../smoothness_audit/code
 python3 experiments.py
 python3 make_figures.py
 python3 build_note.py --pdf
+
+# 3 · Formalization  (~3 min cold, Mathlib cache)
+cd ../../rsa_formal
+lake exe cache get
+lake build
+lake env lean PrintAxioms.lean
 ```
 
 **Requirements.** Python 3.11+, `sympy`, `numpy`, `matplotlib`, `fpylll` (lattice reduction),
@@ -107,6 +125,13 @@ smoothness_audit/
   figures/       fig1_smoothness.png, fig2_coppersmith.png, fig3_lll.png
   Heuristics_Audit.pdf
   note.html
+
+rsa_formal/
+  Challenge.lean   trusted statement surface — 13 theorems, `sorry` for proofs
+  Solution.lean    the same 13 statements, proved by delegation
+  RSAFormal/       the arguments
+  Examples.lean    concrete instances, kernel-checked
+  PrintAxioms.lean the axiom audit
 ```
 
 ## Scope

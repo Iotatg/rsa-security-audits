@@ -28,3 +28,10 @@ Thumbs.db
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Lean / Lake build artifacts
+.lake/
+lake-packages/
+*.olean
+*.ilean
+*.trace
