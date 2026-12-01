@@ -1,0 +1,589 @@
+{
+  "environment": {
+    "python": "3.11.1",
+    "platform": "Linux-6.6.117-45.14.1.tl4.x86_64-x86_64-with-glibc2.39",
+    "cpu_count": 32,
+    "timestamp_utc": "2026-12-01T14:34:47Z",
+    "note": "Single-threaded CPython. Timings include interpreter overhead and are NOT comparable to optimized C/GMP implementations.",
+    "master_seed": 20261201,
+    "deterministic": true,
+    "suite_wall_s": 86.4
+  },
+  "rsa_correctness": {
+    "keygen": [
+      {
+        "bits": 1024,
+        "seconds": 0.349,
+        "n_bits": 1024,
+        "p_bits": 512,
+        "q_bits": 512,
+        "gcd_pq": 1
+      },
+      {
+        "bits": 2048,
+        "seconds": 0.618,
+        "n_bits": 2048,
+        "p_bits": 1024,
+        "q_bits": 1024,
+        "gcd_pq": 1
+      }
+    ],
+    "roundtrip": {
+      "oaep": true,
+      "pkcs1v15_enc": true,
+      "pss": true,
+      "pkcs1v15_sig": true,
+      "kem": true,
+      "crt_equals_plain": true
+    },
+    "totients": {
+      "phi": 121987710275844287806473409020071224896402677638713805510314270746146914767397174121900807026391307948994808210079743787028105953012874207902988107029415092071100690255803905931242393698764128095714538734904156808094375014219486752939441937226389145744166677009232356600296864312938600855624868570189268031376,
+      "lambda": 10165642522987023983872784085005935408033556469892817125859522562178909563949764510158400585532608995749567350839978648919008829417739517325249008919117924339258390854650325494270199474897010674642878227908679734007864584518290562744953494768865762145347223084102696383358072026078216737968739047515772335948,
+      "phi_over_lambda": 12,
+      "d_valid_mod_lambda": true
+    },
+    "wall_s": 1.15
+  },
+  "verify_published_factors": {
+    "modulus_bits": 896,
+    "modulus_digits": 270,
+    "p_bits": 448,
+    "q_bits": 448,
+    "p_times_q_equals_n": true,
+    "p_probable_prime": true,
+    "q_probable_prime": true,
+    "p_minus_q_bits": 442,
+    "note": "The published factors reproduce the 270-digit RSA-896 challenge modulus exactly and both pass 40 rounds of Miller-Rabin (probable primes; no primality certificate is produced). This is an independent verification of a *published* 896-bit factorization; it says nothing about 2048-bit moduli.",
+    "wall_s": 0.03
+  },
+  "rho": {
+    "rows": [
+      {
+        "bits": 40,
+        "small_factor_bits": 20,
+        "success": true,
+        "seconds": 0.0002,
+        "seconds_all": [
+          0.0001,
+          0.0002,
+          0.0002
+        ],
+        "iterations": [
+          1024,
+          896,
+          1152
+        ]
+      },
+      {
+        "bits": 48,
+        "small_factor_bits": 24,
+        "success": true,
+        "seconds": 0.0008,
+        "seconds_all": [
+          0.0008,
+          0.0008,
+          0.0014
+        ],
+        "iterations": [
+          2048,
+          2944,
+          1920
+        ]
+      },
+      {
+        "bits": 56,
+        "small_factor_bits": 28,
+        "success": true,
+        "seconds": 0.0064,
+        "seconds_all": [
+          0.0062,
+          0.0064,
+          0.0115
+        ],
+        "iterations": [
+          11520,
+          11392,
+          20480
+        ]
+      },
+      {
+        "bits": 64,
+        "small_factor_bits": 32,
+        "success": true,
+        "seconds": 0.0275,
+        "seconds_all": [
+          0.0167,
+          0.0275,
+          0.0321
+        ],
+        "iterations": [
+          45056,
+          36224,
+          26240
+        ]
+      },
+      {
+        "bits": 72,
+        "small_factor_bits": 36,
+        "success": true,
+        "seconds": 0.205,
+        "seconds_all": [
+          0.0291,
+          0.205,
+          0.2082
+        ],
+        "iterations": [
+          285056,
+          263808,
+          42240
+        ]
+      },
+      {
+        "bits": 80,
+        "small_factor_bits": 40,
+        "success": true,
+        "seconds": 0.4334,
+        "seconds_all": [
+          0.2862,
+          0.4334,
+          0.5586
+        ],
+        "iterations": [
+          457600,
+          545920,
+          849280
+        ]
+      }
+    ],
+    "model": "O(n^{1/4}) = O(p^{1/2}) group operations, p = smallest factor",
+    "wall_s": 1.83
+  },
+  "fermat": {
+    "rows": [
+      {
+        "case": "p,q differ by ~2^130 (close primes)",
+        "n_bits": 511,
+        "delta_bits": 131,
+        "success": true,
+        "iterations": 3,
+        "seconds": 0.0
+      },
+      {
+        "case": "random 512-bit RSA modulus",
+        "n_bits": 512,
+        "delta_bits": 254,
+        "success": false,
+        "iterations": 200000,
+        "seconds": 0.1705,
+        "exhausted": true
+      }
+    ],
+    "model": "O(|p-q|^2 / sqrt(n)); expected iterations ~ (p-q)^2/(4 sqrt n)",
+    "wall_s": 0.2
+  },
+  "ecm": {
+    "rows": [
+      {
+        "factor_bits": 32,
+        "B1": 2000,
+        "curves": 20,
+        "success": true,
+        "seconds": 0.0139,
+        "curve_used": 0
+      },
+      {
+        "factor_bits": 40,
+        "B1": 10000,
+        "curves": 25,
+        "success": true,
+        "seconds": 0.4623,
+        "curve_used": 6
+      },
+      {
+        "factor_bits": 48,
+        "B1": 50000,
+        "curves": 120,
+        "success": true,
+        "seconds": 2.7507,
+        "curve_used": 7
+      }
+    ],
+    "model": "L_p[1/2, sqrt(2)] = exp(sqrt(2 ln p ln ln p)); depends on the size of the *smallest* factor, not of n",
+    "wall_s": 3.24
+  },
+  "qs": {
+    "rows": [
+      {
+        "bits": 50,
+        "success": true,
+        "seconds": 0.062,
+        "seconds_all": [
+          0.0249,
+          0.062,
+          1.7745
+        ],
+        "B": 500,
+        "relations": 82
+      },
+      {
+        "bits": 60,
+        "success": true,
+        "seconds": 1.6368,
+        "seconds_all": [
+          1.008,
+          1.6368,
+          16.8081
+        ],
+        "B": 501,
+        "relations": 88
+      },
+      {
+        "bits": 70,
+        "success": false,
+        "seconds": 3.8829,
+        "seconds_all": [
+          0.7842,
+          3.8829,
+          18.1354
+        ],
+        "B": 922,
+        "relations": 115
+      },
+      {
+        "bits": 80,
+        "success": true,
+        "seconds": 8.8951,
+        "seconds_all": [
+          6.3161,
+          8.8951,
+          11.558
+        ],
+        "B": 1681,
+        "relations": 173
+      }
+    ],
+    "model": "L_n[1/2, 1]; this implementation uses trial division instead of log-sieving and has no large-prime variation, so absolute times overstate an optimized QS by 1-2 orders of magnitude",
+    "caveat": "Only the growth trend is meaningful, not the constant.",
+    "wall_s": 70.89
+  },
+  "math_attacks": {
+    "wiener": {
+      "test_vector": {
+        "n": "105042063354321859494335963473626432568761782940786913393455140218135024597982571464787582085742939889483988896450355435007707783379999229109619048874563495290309955231382195477541007706977446990830044916741560863016739479261544846666109394385720083580363790686049016622901164292145980920624714182548456628659",
+        "e": "42788572660256042149234950361689742083238228812965086537593618443863991069276713849298900128339243191738479448136448545711371456891598995945561490720891896074374424620306125716536769095028376267606399889432997506602200949261799152597925083350328070974015993160906412961486138886301454614813213233991262328355"
+      },
+      "modulus_bits": 1024,
+      "d_bits": 200,
+      "bound_n_quarter_bits": 256,
+      "recovered": true,
+      "recovered_d_equals_true_d": true,
+      "seconds": 0.075,
+      "statement": "If d < (1/3) n^{1/4} then d is a convergent of e/n and is recovered in polynomial time."
+    },
+    "hastad": {
+      "e": 3,
+      "recipients": 3,
+      "recovered": true,
+      "test_vector": {
+        "moduli": [
+          "9593019545324925186858863222783885313091288796123491905647519947723969516101952053245592385219464050521707201186164403190578455976911555078256161431545541",
+          "8825463414029160000364077490228411798578655853389431900665290842201803887725504033022404466460819980554812596032749295281068497711079481446330347347349949",
+          "7102004409710295721905069929252433006701239685137385096534609178146222100023044603880187255719066007618100305234163924252055337896983028843696506967938783"
+        ],
+        "ciphertexts": [
+          "2173749477441106271374028639996568291563293208791787253073934278004483080560769821996932361556821971586188938751841",
+          "2173749477441106271374028639996568291563293208791787253073934278004483080560769821996932361556821971586188938751841",
+          "2173749477441106271374028639996568291563293208791787253073934278004483080560769821996932361556821971586188938751841"
+        ],
+        "plaintext_hex": "61747461636b206174206461776e2121"
+      }
+    },
+    "common_modulus": {
+      "recovered": true,
+      "e1": 17,
+      "e2": 65537,
+      "test_vector": {
+        "n": "6775438123705756057139892073598806777680055436811777555474491247653206258766096933645080608307751862911660055304856880116054477848199685888120682967319841",
+        "c1": "116565852692962623079815818346656901153264296607113918921344177442837216065219505235386465653964809145068167383575928042526878582534225924777204132442304",
+        "c2": "3110564389749839653241468333369685494144821153481936020933922051831342854290294497532471840173936593786517858692765657238401214576068469504923943349284381"
+      }
+    },
+    "crt_fault": {
+      "modulus_bits": 1024,
+      "recovered_factor": true,
+      "test_vector": {
+        "n": "144743392352137830318140745289892929028534345776431700587886311346315683201282713036809753630359481556044176635568562065245166268560675996170502615442999121158665223808117474885557723614092099053489479302290716172532286522851367445387657958838834443103190762590986640353983991753032397053663142588324114675759",
+        "e": 65537,
+        "m": "3735928559",
+        "faulty_signature": "105904050621298308318923272037784756968984147892321281147640455907245335093869408056240762629761323772923056138407380134155448879849833948261440558857473998479079708359434615092117363938654119974589329466433641910492214062512825332283159722293093699100604101797365428892893934423270189013166537499333807094595"
+      },
+      "factor_matches_p_or_q": true,
+      "statement": "gcd(s^e - m, n) reveals a factor from ONE faulty signature."
+    },
+    "factor_from_d": {
+      "success": true
+    },
+    "coppersmith": {
+      "test_vector": {
+        "n": "108040568204201669029386388211550203447880395240119098826690457746700309820301202481295732821630582253673935220334256218125194183866344917660155949086433818815174571794576121685634445696646746857154382174512171889565430046696930736543270867056426108518137118157474267749465106234270504821404922785354100589897",
+        "e": 3,
+        "m0": "61379203791140399284330223135671361247765086381174634591606659114585824699525818108494611861466744063828904259714607522327875080614313984",
+        "x0": "301345890632244826181418",
+        "c": "106911353934475012239464729344486281907614534555350124387088758816858361311209964749180619554784115456915050903130518543069548550796129529771759794334038540348327095416666768527841721894338414196110727265936755478542139379879136269206395526482752652381433769437263166574021608974154302574111610354374542125995"
+      },
+      "modulus_bits": 1024,
+      "e": 3,
+      "unknown_bits": 78,
+      "bound_bits": 341,
+      "found": true,
+      "correct": true,
+      "seconds": 0.551,
+      "statement": "For monic f of degree e with a root x0 mod N and |x0| < N^{1/e}, LLL recovers x0 in polynomial time."
+    },
+    "wall_s": 0.88
+  },
+  "impl_attacks": {
+    "bleichenbacher": {
+      "modulus_bits": 512,
+      "test_vector": {
+        "n": "8379172660766471661470012441595221717986459143249759718050759354030532678021762973420915202101166189849596351292313257032233737401586205034827287534994709",
+        "e": 65537,
+        "c": "241808500449336980612792341858736619925418041642098934126317792599786149451827216304614982580386578344268969323696689675161536051793731961898964319242776",
+        "p": "106539520974803128663696433567298474766515830616144967086671648604449681871937",
+        "q": "78648491978372679136067938343664660501491096883968484248727176034628017023957",
+        "plaintext_hex": "5345435245542d5041594c4f41442d3432"
+      },
+      "recovered_plaintext": true,
+      "queries": 31595,
+      "iterations": 479,
+      "wall_s": 7.687,
+      "verified": true,
+      "statement": "Adaptive chosen-ciphertext attack; recovers one plaintext, does NOT recover the private key or factor the modulus."
+    },
+    "timing": {
+      "n": 400,
+      "pearson_hamming_vs_multcount": 1.0,
+      "branchy_ops_min": 733,
+      "branchy_ops_max": 797,
+      "branchy_ops_spread_pct": 8.03,
+      "ladder_ops_unique": [
+        1024
+      ],
+      "note": "Operation counts, not wall-clock. Physical timing attacks require measurement on the target device (Kocher 1996; Brumley-Boneh 2003)."
+    },
+    "shared_primes": {
+      "population": 200,
+      "keys_sharing_a_prime": 6,
+      "detected": 6,
+      "all_detections_valid": true,
+      "seconds": 0.0
+    },
+    "debian_rng": {
+      "population": 200,
+      "seed_space": 1024,
+      "distinct_moduli": 200,
+      "keys_with_shared_prime": 48,
+      "note": "With only 2^10 PRNG states, 200 keys collapse onto 1024 possible prime streams; batch GCD finds the shared primes in milliseconds."
+    },
+    "roca": {
+      "toy_M_bits": 33,
+      "generated": true,
+      "detected": true,
+      "structure": "p = k*M + 65537^a mod M; N mod M is a power of 65537",
+      "real_world": "CVE-2017-15361 used M = primorial(39) or primorial(71); detection there uses Coppersmith, not enumeration."
+    },
+    "wall_s": 8.14
+  },
+  "scaling": {
+    "model": "L_n[1/3, (64/9)^{1/3}], calibrated so that 829 bits = 2700 core-years",
+    "rows": [
+      {
+        "bits": 512,
+        "L_relative_to_829": 2.6713058477376353e-05,
+        "core_years": 0.07212525788891615,
+        "core_years_cal768": 0.326166695351579,
+        "log10_core_years": -1.14,
+        "years_on_1e6_cores": 7.212525788891614e-08,
+        "energy_J_at_10W": 22745421.3278486
+      },
+      {
+        "bits": 768,
+        "L_relative_to_829": 0.16380003757638117,
+        "core_years": 442.26010145622917,
+        "core_years_cal768": 2000.0,
+        "log10_core_years": 2.65,
+        "years_on_1e6_cores": 0.00044226010145622914,
+        "energy_J_at_10W": 139471145595.23645
+      },
+      {
+        "bits": 829,
+        "L_relative_to_829": 1.0,
+        "core_years": 2700.0,
+        "core_years_cal768": 12210.009408986769,
+        "log10_core_years": 3.43,
+        "years_on_1e6_cores": 0.0027,
+        "energy_J_at_10W": 851472000000.0
+      },
+      {
+        "bits": 896,
+        "L_relative_to_829": 6.66803692728002,
+        "core_years": 18003.699703656053,
+        "core_years_cal768": 81416.79362156025,
+        "log10_core_years": 4.26,
+        "years_on_1e6_cores": 0.018003699703656055,
+        "energy_J_at_10W": 5677646738544.973
+      },
+      {
+        "bits": 1024,
+        "L_relative_to_829": 199.9505148067361,
+        "core_years": 539866.3899781875,
+        "core_years_cal768": 2441397.6671219957,
+        "log10_core_years": 5.73,
+        "years_on_1e6_cores": 0.5398663899781875,
+        "energy_J_at_10W": 170252264743521.22
+      },
+      {
+        "bits": 2048,
+        "L_relative_to_829": 232692865411.12796,
+        "core_years": 628270736610045.5,
+        "core_years_cal768": 2841182076073964.0,
+        "log10_core_years": 14.8,
+        "years_on_1e6_cores": 628270736.6100456,
+        "energy_J_at_10W": 1.9813145949734393e+23
+      },
+      {
+        "bits": 3072,
+        "L_relative_to_829": 8.804225524439461e+17,
+        "core_years": 2.3771408915986545e+21,
+        "core_years_cal768": 1.0749967649224727e+22,
+        "log10_core_years": 21.38,
+        "years_on_1e6_cores": 2377140891598654.5,
+        "energy_J_at_10W": 7.496551515745518e+29
+      },
+      {
+        "bits": 4096,
+        "L_relative_to_829": 1.9539340804719165e+23,
+        "core_years": 5.2756220172741745e+26,
+        "core_years_cal768": 2.3857553507102006e+27,
+        "log10_core_years": 26.72,
+        "years_on_1e6_cores": 5.2756220172741745e+20,
+        "energy_J_at_10W": 1.6637201593675834e+35
+      }
+    ],
+    "rsa2048_core_years": 628270736610045.5,
+    "rsa2048_years_on_1e6_cores": 628270736.6100456,
+    "rsa2048_world_energy_equivalents": 314.49438015451415,
+    "rsa1024_core_years": 539866.3899781875,
+    "caveats": [
+      "L is asymptotic; constants and polynomial-selection quality matter.",
+      "Historical record: 768->829 bits took 11 years but only ~1.35x more core-years, i.e. engineering progress beat the asymptotic growth. The model therefore OVERESTIMATES near-term 2048-bit cost only if progress continues at that rate for decades.",
+      "The 2026 GPU records (862 and 896 bits) are engineering results; they do not change L."
+    ]
+  },
+  "quantum": {
+    "algorithm": "Shor (1994): factoring in O((log n)^3) quantum gate time",
+    "gidney_ekera_2019": {
+      "noisy_qubits": 20000000.0,
+      "wall_clock_hours": 8,
+      "source": "Gidney & Eker\u00e5, Quantum 3, 161 (2019)"
+    },
+    "gidney_2025": {
+      "noisy_qubits": 1000000.0,
+      "wall_clock_days": 7,
+      "source": "Gidney, arXiv:2505.15917 (2025)"
+    },
+    "implication": "RSA-2048 is not 'hard' against a cryptographically relevant quantum computer; it is hard against classical computers. The two claims must never be conflated."
+  },
+  "pqc": [
+    {
+      "scheme": "RSA-2048 (OAEP/PSS)",
+      "type": "trapdoor permutation",
+      "public_key_B": 294,
+      "ciphertext_or_sig_B": 256,
+      "classical_bits": 112,
+      "quantum_bits": 0,
+      "level": "\u2248112-bit classical; 0 quantum (Shor)",
+      "standard": "PKCS#1 v2.2 (RFC 8017)"
+    },
+    {
+      "scheme": "ECDH/ECDSA P-256",
+      "type": "elliptic curve",
+      "public_key_B": 64,
+      "ciphertext_or_sig_B": 64,
+      "classical_bits": 128,
+      "quantum_bits": 0,
+      "level": "\u2248128-bit classical; 0 quantum (Shor)",
+      "standard": "SP 800-186"
+    },
+    {
+      "scheme": "ML-KEM-768",
+      "type": "module lattice (KEM)",
+      "public_key_B": 1184,
+      "ciphertext_or_sig_B": 1088,
+      "classical_bits": null,
+      "quantum_bits": null,
+      "level": "NIST Category 3 (\u2265 AES-192)",
+      "standard": "FIPS 203 (2024)"
+    },
+    {
+      "scheme": "ML-KEM-1024",
+      "type": "module lattice (KEM)",
+      "public_key_B": 1568,
+      "ciphertext_or_sig_B": 1568,
+      "classical_bits": null,
+      "quantum_bits": null,
+      "level": "NIST Category 5 (\u2265 AES-256)",
+      "standard": "FIPS 203 (2024)"
+    },
+    {
+      "scheme": "ML-DSA-65",
+      "type": "module lattice (signature)",
+      "public_key_B": 1952,
+      "ciphertext_or_sig_B": 3309,
+      "classical_bits": null,
+      "quantum_bits": null,
+      "level": "NIST Category 3 (\u2265 AES-192)",
+      "standard": "FIPS 204 (2024)"
+    },
+    {
+      "scheme": "ML-DSA-87",
+      "type": "module lattice (signature)",
+      "public_key_B": 2592,
+      "ciphertext_or_sig_B": 4627,
+      "classical_bits": null,
+      "quantum_bits": null,
+      "level": "NIST Category 5 (\u2265 AES-256)",
+      "standard": "FIPS 204 (2024)"
+    },
+    {
+      "scheme": "SLH-DSA-SHA2-128s",
+      "type": "hash-based (signature)",
+      "public_key_B": 32,
+      "ciphertext_or_sig_B": 7856,
+      "classical_bits": null,
+      "quantum_bits": null,
+      "level": "NIST Category 1 (\u2265 AES-128)",
+      "standard": "FIPS 205 (2024)"
+    },
+    {
+      "scheme": "FN-DSA-512 (Falcon)",
+      "type": "NTRU lattice (signature)",
+      "public_key_B": 897,
+      "ciphertext_or_sig_B": 666,
+      "classical_bits": null,
+      "quantum_bits": null,
+      "level": "NIST Category 1 (\u2265 AES-128)",
+      "standard": "FIPS 206 (draft)"
+    },
+    {
+      "scheme": "HQC-128",
+      "type": "quasi-cyclic code (KEM)",
+      "public_key_B": 2249,
+      "ciphertext_or_sig_B": 4481,
+      "classical_bits": null,
+      "quantum_bits": null,
+      "level": "NIST Category 1 (\u2265 AES-128)",
+      "standard": "5th-round selection (2025), draft"
+    }
+  ]
+}
