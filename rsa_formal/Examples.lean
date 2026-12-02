@@ -39,6 +39,16 @@ example : ((3 + 101) / 2) ^ 2 = 3 * 101 + 49 ^ 2 := by decide
 -- strictly between 47² and 48², so it is not a perfect square.
 example : (47 : ℕ) ^ 2 < 51 ^ 2 - 303 ∧ 51 ^ 2 - 303 < 48 ^ 2 := by decide
 
+-- The cost law, instantiated at 3·101: 34 steps, and 34 = floor(34.59...).
+example : (((3 + 101) / 2 - (Nat.sqrt (3 * 101) + 1) : ℕ) : ℤ)
+    = ⌊((Real.sqrt 101 - Real.sqrt 3) ^ 2 / 2 : ℝ)⌋ :=
+  fermat_steps_eq_floor 3 101 (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+
+-- Zero steps: 15 = 3·5 satisfies the gap criterion, 303 = 3·101 does not.
+example : (5 - 3) ^ 2 < 4 * (3 + 5 - 1) := by decide
+example : ¬ ((101 - 3) ^ 2 < 4 * (3 + 101 - 1)) := by decide
+
 -- The theorem, instantiated: step 33 (s = 51) fails, step 34 (s = 52) succeeds.
 example : ¬ ∃ b : ℕ, (18 + 33) ^ 2 = 303 + b ^ 2 := by
   have h := (fermat_iteration_count 3 101 (by norm_num) (by norm_num) (by norm_num)

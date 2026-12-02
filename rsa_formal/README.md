@@ -37,10 +37,24 @@ ones that are true by arithmetic — from prose into kernel-checked theorems. Wh
 | `fermat_scan_start` | `⌈√n⌉`, written `Nat.sqrt n + 1`, is the least `s` with `n < s²` | **Proved** |
 | `fermat_sqrt_le_mid` | For odd distinct `p, q`: `⌈√n⌉ ≤ (p+q)/2` | **Proved** |
 | `fermat_iteration_count` | The scan first succeeds at `(p+q)/2`, i.e. after `k* = (p+q)/2 − ⌈√n⌉` steps | **Proved** |
+| `fermat_steps_eq_floor` | `k* = ⌊(√q − √p)²/2⌋` — the ceiling drops out | **Proved** |
+| `fermat_zero_steps_iff` | `k* = 0` iff `(q−p)² < 4(p+q−1)` | **Proved** |
 | `fermat_constant_value` | `(4/3)(2√2−1)(√2−1) − 1 = (17−12√2)/3` | **Proved** |
 | `fermat_constant_reciprocal` | `1 / ((17−12√2)/3) = 51 + 36√2` | **Proved** |
 
-Thirteen theorems, thirteen proofs, zero `sorry` in `Solution.lean`.
+Fifteen theorems, fifteen proofs, zero `sorry` in `Solution.lean`.
+
+### The cost law
+
+`fermat_steps_eq_floor` is the useful form of the iteration count. Because `(p+q)/2` is an
+integer and `⌊m − x⌋ = m − ⌈x⌉`, the ceiling disappears:
+
+  `k* = ⌊(√q − √p)² / 2⌋ = ⌊(q−p)² / (2(p+q+2√n))⌋`.
+
+That is what makes the expectation computable: `E[k*] = E[(√q−√p)²]/2 + O(1)`, a second
+moment rather than an integral over a density. The companion `fermat_zero_steps_iff` reads
+the same identity at `k* = 0`: Fermat succeeds on the first trial exactly when
+`|q−p| < 2√(p+q)`, i.e. when the primes agree to within about half their bit length.
 
 ### The one sharpening
 
@@ -114,6 +128,8 @@ Verbatim output of `PrintAxioms.lean`:
 'RSAFormal.fermat_scan_start' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RSAFormal.fermat_sqrt_le_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RSAFormal.fermat_iteration_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RSAFormal.fermat_steps_eq_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RSAFormal.fermat_zero_steps_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RSAFormal.fermat_constant_value' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RSAFormal.fermat_constant_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
@@ -148,8 +164,8 @@ both, so that check is not independent.
 ## Layout
 
 ```
-Challenge.lean        trusted statement surface — 13 theorems, `sorry` for proofs, imports Mathlib only
-Solution.lean         the same 13 statements, proved by delegation
+Challenge.lean        trusted statement surface — 15 theorems, `sorry` for proofs, imports Mathlib only
+Solution.lean         the same 15 statements, proved by delegation
 RSAFormal/Lemmas.lean the arguments
 Examples.lean         concrete instances, kernel-checked
 PrintAxioms.lean      the axiom audit above

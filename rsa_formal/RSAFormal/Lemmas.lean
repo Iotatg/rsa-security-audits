@@ -174,6 +174,113 @@ theorem fermat_iteration_count (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hpq : 
     rw [hsum]
     exact fermat_witness p q (le_of_lt hpq) hp2 hq2
 
+/-! ### 1c. The cost law
+
+The step count has a closed form that involves no ceiling: it is the floor of
+half the squared difference of the square roots. Everything quantitative about
+Fermat's method follows from this one identity — the expectation, the
+distribution, and the criterion for zero steps. -/
+
+/-- **The Fermat cost law.** `k* = ⌊(√q − √p)²/2⌋`. No ceiling, no `O(1)`:
+the scan starts at `⌈√n⌉`, the midpoint `(p+q)/2` is a whole number, and
+`⌊m − √n⌋ = m − ⌈√n⌉` for integer `m`. -/
+theorem fermat_steps_eq_floor (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hpq : p < q)
+    (hp2 : p % 2 = 1) (hq2 : q % 2 = 1) :
+    (((p + q) / 2 - (Nat.sqrt (p * q) + 1) : ℕ) : ℤ)
+      = ⌊((Real.sqrt q - Real.sqrt p) ^ 2 / 2 : ℝ)⌋ := by
+  have hne : p ≠ q := ne_of_lt hpq
+  have hnsq := prime_mul_not_square p q hp hq hne
+  have hle : Nat.sqrt (p * q) + 1 ≤ (p + q) / 2 := fermat_sqrt_le_mid p q hne hp2 hq2
+  have hgap : ((p + q : ℕ) : ℝ) / 2 - Real.sqrt ((p * q : ℕ) : ℝ)
+      = ((Real.sqrt q - Real.sqrt p) ^ 2 / 2 : ℝ) := by
+    have h := fermat_gap (p : ℝ) (q : ℝ) (by positivity) (by positivity)
+    rw [← h]
+    push_cast
+    ring_nf
+  have hcast2 : ((p + q : ℕ) : ℝ) / 2 = (((p + q) / 2 : ℕ) : ℝ) := by
+    have h2 : (p + q) % 2 = 0 := by omega
+    have hd : (p + q) / 2 * 2 = p + q := Nat.div_mul_cancel (Nat.dvd_of_mod_eq_zero h2)
+    have : ((((p + q) / 2 : ℕ)) : ℝ) * 2 = ((p + q : ℕ) : ℝ) := by exact_mod_cast hd
+    linarith
+  have hgap' : (((p + q) / 2 : ℕ) : ℝ) - Real.sqrt ((p * q : ℕ) : ℝ)
+      = ((Real.sqrt q - Real.sqrt p) ^ 2 / 2 : ℝ) := by
+    rw [← hcast2]
+    exact hgap
+  have hs1' : Nat.sqrt (p * q) ^ 2 < p * q := by
+    rcases lt_or_eq_of_le (Nat.sqrt_le' (p * q)) with h | h
+    · exact h
+    · exact absurd ⟨Nat.sqrt (p * q), h⟩ hnsq
+  have hs2 : p * q < (Nat.sqrt (p * q) + 1) ^ 2 := by
+    simpa [pow_two] using Nat.lt_succ_sqrt (p * q)
+  have hlow : ((Nat.sqrt (p * q) : ℕ) : ℝ) < Real.sqrt ((p * q : ℕ) : ℝ) := by
+    rw [← Real.sqrt_sq (by positivity : (0:ℝ) ≤ ((Nat.sqrt (p * q) : ℕ) : ℝ))]
+    exact Real.sqrt_lt_sqrt (by positivity) (by exact_mod_cast hs1')
+  have hhigh : Real.sqrt ((p * q : ℕ) : ℝ) < ((Nat.sqrt (p * q) : ℕ) : ℝ) + 1 := by
+    have h0 : Real.sqrt ((p * q : ℕ) : ℝ) < ((Nat.sqrt (p * q) + 1 : ℕ) : ℝ) := by
+      rw [← Real.sqrt_sq (by positivity : (0:ℝ) ≤ ((Nat.sqrt (p * q) + 1 : ℕ) : ℝ))]
+      exact Real.sqrt_lt_sqrt (by positivity) (by exact_mod_cast hs2)
+    rw [Nat.cast_add, Nat.cast_one] at h0
+    linarith
+  symm
+  rw [Int.floor_eq_iff]
+  constructor
+  · rw [Int.cast_natCast, Nat.cast_sub hle, Nat.cast_add, Nat.cast_one]
+    linarith [hgap', hlow, hhigh]
+  · rw [Int.cast_natCast, Nat.cast_sub hle, Nat.cast_add, Nat.cast_one]
+    linarith [hgap', hlow, hhigh]
+
+/-- **Zero steps.** Fermat succeeds at its first trial exactly when the gap is
+small enough that `(q−p)² < 4(p+q−1)`. Equivalently `|q−p| < 2√(p+q)`, i.e.
+the primes agree to within about half their bit length. -/
+theorem fermat_zero_steps_iff (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hpq : p < q)
+    (hp2 : p % 2 = 1) (hq2 : q % 2 = 1) :
+    (p + q) / 2 - (Nat.sqrt (p * q) + 1) = 0 ↔ (q - p) ^ 2 < 4 * (p + q - 1) := by
+  have hle := fermat_sqrt_le_mid p q (ne_of_lt hpq) hp2 hq2
+  have hnsq := prime_mul_not_square p q hp hq (ne_of_lt hpq)
+  have h2 : (p + q) % 2 = 0 := by omega
+  have hm : (p + q) / 2 * 2 = p + q := Nat.div_mul_cancel (Nat.dvd_of_mod_eq_zero h2)
+  have hge : 1 ≤ (p + q) / 2 := by omega
+  have hqp : p ≤ q := le_of_lt hpq
+  have hmR : (((p + q) / 2 : ℕ) : ℝ) * 2 = (p : ℝ) + q := by exact_mod_cast hm
+  have hm2R : (4 : ℝ) * (((p + q) / 2 : ℕ) : ℝ) ^ 2 = ((p : ℝ) + q) ^ 2 := by
+    nlinarith [hmR]
+  have htR : ((q - p : ℕ) : ℝ) = (q : ℝ) - p := by rw [Nat.cast_sub hqp]
+  have hkeyR : ((q : ℝ) - p) ^ 2 + 4 * p * q = ((p : ℝ) + q) ^ 2 := by ring
+  have hsubR : ((p + q - 1 : ℕ) : ℝ) = (p : ℝ) + q - 1 := by
+    rw [Nat.cast_sub (by omega : 1 ≤ p + q), Nat.cast_add, Nat.cast_one]
+  have hpqR : ((p * q : ℕ) : ℝ) = (p : ℝ) * q := by push_cast; ring
+  have hc : (((p + q) / 2 - 1 : ℕ) : ℝ) = (((p + q) / 2 : ℕ) : ℝ) - 1 := by
+    rw [Nat.cast_sub hge, Nat.cast_one]
+  constructor
+  · intro hk
+    have h1 : (p + q) / 2 ≤ Nat.sqrt (p * q) + 1 := by omega
+    have h2' : (p + q) / 2 - 1 ≤ Nat.sqrt (p * q) := by omega
+    have h3 : ((p + q) / 2 - 1) ^ 2 ≤ p * q := Nat.le_sqrt'.mp h2'
+    have h4 : ((p + q) / 2 - 1) ^ 2 < p * q := by
+      rcases lt_or_eq_of_le h3 with h | h
+      · exact h
+      · exact absurd ⟨(p + q) / 2 - 1, h⟩ hnsq
+    have h4R : ((((p + q) / 2 : ℕ) : ℝ) - 1) ^ 2 < ((p * q : ℕ) : ℝ) := by
+      have h4' : (((p + q) / 2 - 1 : ℕ) : ℝ) ^ 2 < ((p * q : ℕ) : ℝ) := by exact_mod_cast h4
+      rw [hc] at h4'
+      exact h4'
+    have goalR : (((q - p) ^ 2 : ℕ) : ℝ) < ((4 * (p + q - 1) : ℕ) : ℝ) := by
+      push_cast [hsubR, htR]
+      nlinarith [h4R, hpqR, hmR, hm2R, hkeyR]
+    exact_mod_cast goalR
+  · intro hlt
+    have hltR : (((q - p) ^ 2 : ℕ) : ℝ) < ((4 * (p + q - 1) : ℕ) : ℝ) := by exact_mod_cast hlt
+    push_cast [hsubR, htR] at hltR
+    have h4R : ((((p + q) / 2 : ℕ) : ℝ) - 1) ^ 2 < ((p * q : ℕ) : ℝ) := by
+      nlinarith [hltR, hpqR, hmR, hm2R, hkeyR]
+    have h4' : (((p + q) / 2 - 1 : ℕ) : ℝ) ^ 2 < ((p * q : ℕ) : ℝ) := by
+      rw [hc]
+      exact h4R
+    have h4 : ((p + q) / 2 - 1) ^ 2 < p * q := by exact_mod_cast h4'
+    have h3 : ((p + q) / 2 - 1) ^ 2 ≤ p * q := le_of_lt h4
+    have h2' : (p + q) / 2 - 1 ≤ Nat.sqrt (p * q) := Nat.le_sqrt'.mpr h3
+    omega
+
 /-! ## 2. The constant in the Fermat expectation
 
 The note's Proposition 3 evaluates an expectation by an integral substitution

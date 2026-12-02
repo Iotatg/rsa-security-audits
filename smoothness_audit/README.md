@@ -71,6 +71,14 @@ and simulation with real primes at b = 20, 24, 28, 32 (1/102.9, 1/103.3, 1/102.2
 
 The error is item 5 in §8.4 of the note.
 
+## Follow-up
+
+[`../fermat_cost_law`](../fermat_cost_law) takes finding 2 further. It removes the `O(1)`, giving
+`k* = ⌊(√q−√p)²/2⌋` exactly; it gives the whole distribution rather than the mean; and it shows
+that the constant is **109.93**, not 101.91, once the modulus is conditioned to have exactly `2b`
+bits — which is what key generation requires, and which the model above does not impose. The
+101.91 is correct for the model as stated; the model is one condition short of the application.
+
 ## Scope
 
 Every discrepancy found is a constant-factor discrepancy, and constant factors do not move a

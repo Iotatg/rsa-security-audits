@@ -87,6 +87,22 @@ theorem fermat_iteration_count (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hpq : 
         = p * q + b ^ 2) := by
   sorry
 
+/-- **The Fermat cost law.** The step count is the floor of half the squared
+difference of the square roots: `k* = ⌊(√q − √p)²/2⌋`, with no ceiling and no
+error term. -/
+theorem fermat_steps_eq_floor (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hpq : p < q)
+    (hp2 : p % 2 = 1) (hq2 : q % 2 = 1) :
+    (((p + q) / 2 - (Nat.sqrt (p * q) + 1) : ℕ) : ℤ)
+      = ⌊((Real.sqrt q - Real.sqrt p) ^ 2 / 2 : ℝ)⌋ := by
+  sorry
+
+/-- **Zero steps.** The first trial succeeds exactly when
+`(q−p)² < 4(p+q−1)`. -/
+theorem fermat_zero_steps_iff (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hpq : p < q)
+    (hp2 : p % 2 = 1) (hq2 : q % 2 = 1) :
+    (p + q) / 2 - (Nat.sqrt (p * q) + 1) = 0 ↔ (q - p) ^ 2 < 4 * (p + q - 1) := by
+  sorry
+
 /-! ## The expectation constant from the smoothness audit -/
 
 /-- `(4/3)(2√2 − 1)(√2 − 1) − 1 = (17 − 12√2)/3`. -/

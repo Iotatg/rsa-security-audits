@@ -1,18 +1,20 @@
-# RSA Security: Two Computational Audits
+# RSA Security: Audits, a Cost Law, and a Formalization
 
-Two independent research notes on the numbers behind RSA security estimates. Both are
-generated end-to-end by the code in this repository — no result in either document is typed
-by hand, and no cryptographic library is used to produce any of them.
+Three research notes on the numbers behind RSA security estimates, plus a Lean 4 formalization of
+the arithmetic they rest on. Everything is generated end-to-end by the code here — no result is
+typed by hand, and no cryptographic library is used to produce any of them.
 
-The shared premise: the constants inside security estimates are usually quoted, rarely
-checked. These two notes check some of them, and report the ones that did not survive.
+The shared premise: the constants inside security estimates are usually quoted, rarely checked.
+These notes check some of them, and report the ones that did not survive.
 
 | | Document | Pages | What it asks |
 |---|---|---|---|
 | 1 | [`rsa2048_research/`](rsa2048_research/) — *RSA-2048 Security Assessment* | 25 | How hard is RSA-2048, really, across factoring, padding oracles, and implementation faults? |
 | 2 | [`smoothness_audit/`](smoothness_audit/) — *Where the Heuristics Bend* | 14 | Do the four heuristics that RSA estimates rest on hold up under measurement? |
+| 3 | [`fermat_cost_law/`](fermat_cost_law/) — *The Fermat Cost Law* | — | What is the Fermat step count exactly, and is the quoted constant the right one? |
+| 4 | [`rsa_formal/`](rsa_formal/) — *RSA, machine-checked* | — | Can the arithmetic be checked by a kernel instead of by reading? |
 
-Neither note attacks RSA. Both are calibration exercises: they establish where the
+None of these notes attacks RSA. All are calibration exercises: they establish where the
 standard estimates are accurate, where they are conservative, and where a constant is simply
 wrong.
 
@@ -64,14 +66,35 @@ Two results needed revision, both recorded in the failure log (§8.4):
   substituting s = √(1+U), t = √(1+V) makes the integrand separable and yields the exact
   constant 51+36√2.
 
-## 3 · RSA, machine-checked
+## 3 · The Fermat Cost Law
+
+`fermat_cost_law/`
+
+A follow-up to finding 2 of the heuristics audit. The step count has an exact closed form with no
+error term, `k* = ⌊(√q−√p)²/2⌋`; from it the whole distribution follows, not just the mean; and the
+quoted constant turns out to be conditional on a model that real key generation does not satisfy.
+
+| Finding | Result |
+|---|---|
+| Exact cost | `k* = ⌊(√q−√p)²/2⌋ = ⌊(q−p)²/(2(p+q+2√n))⌋` — proved, and formalized |
+| Zero-step criterion | `k* = 0` iff `(q−p)² < 4(p+q−1)`: the primes agree in their top ~`b/2` bits |
+| The law | bounded: median `√n/203`, mean `√n/102`, 99% `√n/20`, max `√n/16.5` |
+| Keygen correction | conditioning `n` to exactly `2b` bits gives **109.93**, not 101.91 — a 7.9% shift |
+| Factor ratio | `k*/√n = (√ρ−1)²/(2√ρ)`; 101.91 is the `ρ ≤ 2` (balanced) case |
+
+The mean is at the 65th percentile of a bounded distribution, so unlike most cost models the
+average is representative — to within a factor of two of the median and six of the worst case.
+What is *not* representative is the constant: it is a property of balanced factors, and it is
+7.9% low for a modulus that actually has the advertised bit length.
+
+## 4 · RSA, machine-checked
 
 `rsa_formal/`
 
-A Lean 4 / Mathlib formalization of the arithmetic the two notes rest on: RSA correctness (in a
+A Lean 4 / Mathlib formalization of the arithmetic the notes rest on: RSA correctness (in a
 slightly sharper form than the textbook statement, which carries an unused bound), the Fermat
-identities, the iteration count `k* = (p+q)/2 − ⌈√n⌉` of §2's finding 2, and the constant
-`51 + 36√2`. Thirteen theorems, zero `sorry`, axiom audit clean against Lean's three standard axioms.
+identities, the iteration count of §2, the cost law of §3, and the constant `51 + 36√2`. Fifteen
+theorems, zero `sorry`, axiom audit clean against Lean's three standard axioms.
 
 It does not formalize security — no formalization can. `rsa_formal/README.md` says exactly what is
 and is not claimed.
@@ -97,7 +120,12 @@ python3 experiments.py
 python3 make_figures.py
 python3 build_note.py --pdf
 
-# 3 · Formalization  (~3 min cold, Mathlib cache)
+# 3 · Fermat cost law  (~5 s)
+cd ../../fermat_cost_law/code
+python3 law.py
+python3 make_figure.py
+
+# 4 · Formalization  (~3 min cold, Mathlib cache)
 cd ../../rsa_formal
 lake exe cache get
 lake build
@@ -126,9 +154,15 @@ smoothness_audit/
   Heuristics_Audit.pdf
   note.html
 
+fermat_cost_law/
+  code/          law.py (five experiments), make_figure.py
+  results/       results.json — raw measurements
+  figures/       fig1_cdf.png
+  README.md      the note
+
 rsa_formal/
-  Challenge.lean   trusted statement surface — 13 theorems, `sorry` for proofs
-  Solution.lean    the same 13 statements, proved by delegation
+  Challenge.lean   trusted statement surface — 15 theorems, `sorry` for proofs
+  Solution.lean    the same 15 statements, proved by delegation
   RSAFormal/       the arguments
   Examples.lean    concrete instances, kernel-checked
   PrintAxioms.lean the axiom audit

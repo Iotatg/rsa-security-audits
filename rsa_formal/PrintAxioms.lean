@@ -12,5 +12,7 @@ open RSAFormal
 #print axioms RSAFormal.fermat_scan_start
 #print axioms RSAFormal.fermat_sqrt_le_mid
 #print axioms RSAFormal.fermat_iteration_count
+#print axioms RSAFormal.fermat_steps_eq_floor
+#print axioms RSAFormal.fermat_zero_steps_iff
 #print axioms RSAFormal.fermat_constant_value
 #print axioms RSAFormal.fermat_constant_reciprocal

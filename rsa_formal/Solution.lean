@@ -57,6 +57,17 @@ theorem fermat_iteration_count (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hpq : 
         = p * q + b ^ 2) :=
   Internals.fermat_iteration_count p q hp hq hpq hp2 hq2
 
+theorem fermat_steps_eq_floor (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hpq : p < q)
+    (hp2 : p % 2 = 1) (hq2 : q % 2 = 1) :
+    (((p + q) / 2 - (Nat.sqrt (p * q) + 1) : ℕ) : ℤ)
+      = ⌊((Real.sqrt q - Real.sqrt p) ^ 2 / 2 : ℝ)⌋ :=
+  Internals.fermat_steps_eq_floor p q hp hq hpq hp2 hq2
+
+theorem fermat_zero_steps_iff (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hpq : p < q)
+    (hp2 : p % 2 = 1) (hq2 : q % 2 = 1) :
+    (p + q) / 2 - (Nat.sqrt (p * q) + 1) = 0 ↔ (q - p) ^ 2 < 4 * (p + q - 1) :=
+  Internals.fermat_zero_steps_iff p q hp hq hpq hp2 hq2
+
 theorem fermat_constant_value :
     (4 / 3 : ℝ) * (2 * Real.sqrt 2 - 1) * (Real.sqrt 2 - 1) - 1
       = (17 - 12 * Real.sqrt 2) / 3 :=
